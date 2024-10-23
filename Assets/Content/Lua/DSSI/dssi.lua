@@ -81,27 +81,15 @@ local function inject(submarineInfo)
 end
 
 if SERVER then
-    Hook.Patch("DSSI", "Barotrauma.Networking.GameServer", "StartGame", {
-        "Barotrauma.SubmarineInfo",
-        "Barotrauma.SubmarineInfo",
-        "Barotrauma.GameModePreset",
-        "Barotrauma.CampaignSettings"
-    }, function(_, ptable)
-        inject(ptable["selectedSub"])
-    end, Hook.HookMethodType.Before)
+    Hook.Add("dssi.gameserver.startgame.preinit", function(selectedSub)
+        inject(selectedSub)
+    end)
 else
-    Hook.Patch("DSSI", "Barotrauma.GameSession", "StartRound", {
-            "Barotrauma.LevelData",
-            "System.Boolean",
-            "Barotrauma.SubmarineInfo",
-            "Barotrauma.SubmarineInfo"
-        },
-        function(gameSession)
-            if gameSession.SubmarineInfo then
-                inject(gameSession.SubmarineInfo)
-            end
-        end, Hook.HookMethodType.Before
-    )
+    Hook.Add("dssi.gamesession.startround.preinit", function(submarineInfo)
+        if submarineInfo then
+            inject(submarineInfo)
+        end
+    end)
 end
 
 Hook.Add("roundEnd", "DSSI", function()
