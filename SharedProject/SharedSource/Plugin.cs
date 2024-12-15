@@ -22,7 +22,6 @@ namespace DSSI
     public partial class Plugin : IAssemblyPlugin
     {
         private Harmony harmony;
-        private PatchClassProcessor patchClassProcessor;
 
         public void Initialize()
         {
