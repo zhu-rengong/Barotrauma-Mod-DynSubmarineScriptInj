@@ -1,3 +1,9 @@
+if not (SERVER or Game.IsSingleplayer) then return end
+
+DynSubmarineScriptInj = {}
+DSSI = DynSubmarineScriptInj
+DSSI.Path = ...
+
 local log = require "utilbelt.logger" ("DSSI")
 local think = require "utilbelt.think"
 local wait = require "utilbelt.wait"
@@ -102,3 +108,4 @@ Hook.Add("roundEnd", "DSSI", function()
 end)
 
 wait { inject, ingame = true }
+

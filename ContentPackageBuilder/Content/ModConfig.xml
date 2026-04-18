@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ModConfig>
+    <Assembly File="%ModDir%/bin/Client/Linux/DynSubmarineScriptInj.dll" Target="Client" Platform="Linux" />
+    <Assembly File="%ModDir%/bin/Client/OSX/DynSubmarineScriptInj.dll" Target="Client" Platform="OSX" />
+    <Assembly File="%ModDir%/bin/Client/Windows/DynSubmarineScriptInj.dll" Target="Client" Platform="Windows" />
+    <Assembly File="%ModDir%/bin/Server/Linux/DynSubmarineScriptInj.dll" Target="Server" Platform="Linux" />
+    <Assembly File="%ModDir%/bin/Server/OSX/DynSubmarineScriptInj.dll" Target="Server" Platform="OSX" />
+    <Assembly File="%ModDir%/bin/Server/Windows/DynSubmarineScriptInj.dll" Target="Server" Platform="Windows" />
+    <Lua File="%ModDir%/Lua/DynSubmarineScriptInj/init.lua" IsFileRequired="true" IsAutorun="true" />
+</ModConfig>

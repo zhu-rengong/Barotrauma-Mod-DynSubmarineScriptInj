@@ -1,14 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Barotrauma;
+﻿using Barotrauma.Networking;
 using HarmonyLib;
-using GameServer = Barotrauma.Networking.GameServer;
 
-namespace DSSI
+namespace DynSubmarineScriptInj
 {
     public partial class Plugin : IAssemblyPlugin
     {
@@ -19,7 +12,7 @@ namespace DSSI
             [HarmonyPrefix]
             static void PreInit(SubmarineInfo selectedSub)
             {
-                GameMain.LuaCs.Hook.Call("dssi.gameserver.startgame.preinit", selectedSub);
+                EventService.Call("dssi.gameserver.startgame.preinit", selectedSub);
             }
         }
     }

@@ -1,49 +1,58 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.Immutable;
-using System.Diagnostics;
-using System.Reflection;
-using System.Runtime.CompilerServices;
-using System.Text;
-using Barotrauma;
-using HarmonyLib;
-using Microsoft.Xna.Framework;
+﻿using HarmonyLib;
 
-#if CLIENT
-[assembly: IgnoresAccessChecksTo("Barotrauma")]
-#endif
-#if SERVER
-[assembly: IgnoresAccessChecksTo("DedicatedServer")]
-#endif
-[assembly: IgnoresAccessChecksTo("BarotraumaCore")]
+namespace DynSubmarineScriptInj;
 
-namespace DSSI
+public partial class Plugin : IAssemblyPlugin
 {
-    public partial class Plugin : IAssemblyPlugin
+    // These are automatically assigned by the plugin service after the Constructor is called
+#pragma warning disable CS8618
+    public IConfigService ConfigService { get; set; }
+    public IPluginManagementService PluginManagementService { get; set; }
+    public ILoggerService LoggerService { get; set; }
+    public IConsoleCommandsService ConsoleCommandsService { get; set; }
+    public ILuaUserDataService LuaUserDataService { get; set; }
+    public IEventService _eventService { get; set; }
+#pragma warning restore CS8618
+    public static IEventService EventService = null!;
+
+    public ContentPackage _package = null!;
+
+    public Harmony? harmony;
+
+    public void Initialize()
     {
-        private Harmony harmony;
+        // When your plugin is loading, use this instead of the constructor for code relying on
+        // the services above.
 
-        public void Initialize()
+        if (!PluginManagementService.TryGetPackageForPlugin<Plugin>(out _package))
         {
-            harmony = new Harmony("dssi");
-            LuaCsLogger.LogMessage($"Patching {harmony}...");
-            harmony.PatchAll();
+            LoggerService.LogError("Failed to find package!");
+            return;
         }
 
-        public void OnLoadCompleted()
-        {
+        EventService = _eventService;
 
-        }
-
-        public void PreInitPatching()
-        {
-
-        }
-
-        public void Dispose()
-        {
-            harmony?.UnpatchSelf();
-            harmony = null;
-        }
+        harmony = new("dynsubmarinescriptinj");
+        harmony.PatchAll();
     }
+
+    public void OnLoadCompleted()
+    {
+        // After all plugins have loaded
+        // Put code that interacts with other plugins here.
+    }
+
+    public void PreInitPatching()
+    {
+        // Called right after the constructor
+    }
+
+    public void Dispose()
+    {
+        // Cleanup your plugin!
+
+        harmony?.UnpatchSelf();
+        harmony = null;
+    }
+
 }
