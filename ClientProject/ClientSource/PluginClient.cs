@@ -17,7 +17,7 @@ public partial class Plugin : IAssemblyPlugin
         [HarmonyPrefix]
         static void PreInit(GameSession __instance)
         {
-            EventService.Call("dssi.gamesession.startround.preinit", __instance.SubmarineInfo);
+            EventService.PublishEvent<IEventDynSubmarineScriptInjRoundStarting>(x => x.OnRoundStartingForDSSI(__instance));
         }
     }
 }

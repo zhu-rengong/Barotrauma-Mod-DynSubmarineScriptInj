@@ -12,7 +12,7 @@ namespace DynSubmarineScriptInj
             [HarmonyPrefix]
             static void PreInit(SubmarineInfo selectedSub)
             {
-                EventService.Call("dssi.gameserver.startgame.preinit", selectedSub);
+                EventService.PublishEvent<IEventDynSubmarineScriptInjRoundStarting>(x => x.OnRoundStartingForDSSI(selectedSub));
             }
         }
     }

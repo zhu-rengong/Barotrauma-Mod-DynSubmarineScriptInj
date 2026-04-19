@@ -8,7 +8,7 @@ local log = require "utilbelt.logger" ("DSSI")
 local think = require "utilbelt.think"
 local wait = require "utilbelt.wait"
 
-local Type_SubmarineFile = LuaUserData.GetType("Barotrauma.SubmarineFile")
+local SubmarineFileNonObjUserdata = LuaUserData.CreateStatic("Barotrauma.SubmarineFile")
 
 ---@type { [string]:{ [string]: boolean } }
 local registeredHookFunctions = {}
@@ -59,7 +59,7 @@ local function inject(submarineInfo)
     ---@type userdata
     local submarineContentPackage
     for contentPackage in ContentPackageManager.EnabledPackages.All do
-        for submarineFile in contentPackage.GetFiles(Type_SubmarineFile) do
+        for submarineFile in contentPackage.GetFiles(SubmarineFileNonObjUserdata) do
             if submarineFile.Path.Value == submarineInfo.FilePath then
                 submarineContentPackage = contentPackage
                 break
@@ -86,26 +86,34 @@ local function inject(submarineInfo)
     Hook.Call("dssi.inject.after", submarineInfo)
 end
 
+LuaUserData.RegisterType("DynSubmarineScriptInj.IEventDynSubmarineScriptInjRoundStarting")
+local DynSubmarineScriptInjRoundStartingEvent = LuaUserData.CreateStatic("DynSubmarineScriptInj.IEventDynSubmarineScriptInjRoundStarting")
+
 if SERVER then
-    Hook.Add("dssi.gameserver.startgame.preinit", function(selectedSub)
-        inject(selectedSub)
-    end)
+    Hook.Subscribe(DynSubmarineScriptInjRoundStartingEvent, "inject", {
+        ---@param selectedSub Barotrauma.SubmarineInfo
+        OnRoundStartingForDSSI = function(selectedSub)
+            inject(selectedSub)
+        end
+    })
 else
-    Hook.Add("dssi.gamesession.startround.preinit", function(submarineInfo)
-        if submarineInfo then
+    Hook.Subscribe(DynSubmarineScriptInjRoundStartingEvent, "inject", {
+        ---@param submarineInfo Barotrauma.SubmarineInfo
+        OnRoundStartingForDSSI = function(submarineInfo)
             inject(submarineInfo)
         end
-    end)
+    })
 end
 
-Hook.Add("roundEnd", "DSSI", function()
-    log("开始注销挂钩函数……")
-    for name, hookFunctions in pairs(registeredHookFunctions) do
-        for identifier, _ in pairs(hookFunctions) do
-            DSSI.Unhook(name, identifier)
+Hook.Subscribe(Events.IEventRoundEnded, "DynSubmarineScriptInj", {
+    OnRoundEnd = function()
+        log("开始注销挂钩函数……")
+        for name, hookFunctions in pairs(registeredHookFunctions) do
+            for identifier, _ in pairs(hookFunctions) do
+                DSSI.Unhook(name, identifier)
+            end
         end
-    end
-end)
+    end,
+})
 
 wait { inject, ingame = true }
-

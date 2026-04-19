@@ -3,9 +3,9 @@
     "WindowsClient": {
       "commandName": "Project"
     },
-    "Launch Barotrauma": {
+    "Launch Barotrauma (DedicatedServer)": {
       "commandName": "Executable",
-      "executablePath": "$(GameExecutablePath)"
+      "executablePath": "$(GameExecutableDir)DedicatedServer.exe"
     }
   }
 }
