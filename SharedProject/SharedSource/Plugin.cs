@@ -10,7 +10,6 @@ public partial class Plugin : IAssemblyPlugin
     public IPluginManagementService PluginManagementService { get; set; }
     public ILoggerService LoggerService { get; set; }
     public IConsoleCommandsService ConsoleCommandsService { get; set; }
-    public IEventService _eventService { get; set; }
 #pragma warning restore CS8618
     public static IEventService EventService = null!;
 
@@ -29,7 +28,7 @@ public partial class Plugin : IAssemblyPlugin
             return;
         }
 
-        EventService = _eventService;
+        EventService = LuaCsSetup.Instance.EventService;
 
         harmony = new("dynsubmarinescriptinj");
         harmony.PatchAll();
