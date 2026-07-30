@@ -108,11 +108,16 @@ end
 Hook.Subscribe(Events.IEventRoundEnded, "DynSubmarineScriptInj", {
     OnRoundEnd = function()
         log("开始注销挂钩函数……")
-        for name, hookFunctions in pairs(registeredHookFunctions) do
-            for identifier, _ in pairs(hookFunctions) do
-                DSSI.Unhook(name, identifier)
-            end
-        end
+        wait {
+            function()
+                for name, hookFunctions in pairs(registeredHookFunctions) do
+                    for identifier, _ in pairs(hookFunctions) do
+                        DSSI.Unhook(name, identifier)
+                    end
+                end
+            end,
+            ingame = false
+        }
     end,
 })
 
