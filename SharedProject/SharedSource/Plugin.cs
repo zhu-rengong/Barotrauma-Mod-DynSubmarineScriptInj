@@ -2,9 +2,17 @@
 
 public sealed partial class Plugin : IBarotraumaPlugin
 {
-    private static IEventService? eventService;
+    private static WeakReference<IEventService>? eventService;
 
-    internal static IEventService EventService => eventService ??= LuaCsSetup.Instance.EventService;
+    internal static IEventService EventService
+    {
+        get
+        {
+            IEventService service = LuaCsSetup.Instance.EventService;
+            eventService = new(service);
+            return service;
+        }
+    }
 
     public void Init()
     {
@@ -17,9 +25,11 @@ public sealed partial class Plugin : IBarotraumaPlugin
 
     public void Dispose()
     {
-        if (eventService is { IsDisposed: false })
+        if (eventService is not null
+            && eventService.TryGetTarget(out IEventService? service)
+            && service is { IsDisposed: false })
         {
-            eventService.ClearAllEventSubscribers<IEventDynSubmarineScriptInjRoundStarting>();
+            service.ClearAllEventSubscribers<IEventDynSubmarineScriptInjRoundStarting>();
         }
 
         eventService = null;
