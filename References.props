@@ -1,5 +1,5 @@
 <Project>
   <ItemGroup Condition="'$(BuildTarget)' != ''">
-    <PackageReference Include="LuaCsForBarotraumaPlugin.$(BuildTarget)" Version="1.0.0" ExcludeAssets="runtime" PrivateAssets="all" />
+    <PackageReference Include="LuaCsForBarotraumaPlugin.$(BuildTarget)" Version="*" ExcludeAssets="runtime" PrivateAssets="all" />
   </ItemGroup>
 </Project>
