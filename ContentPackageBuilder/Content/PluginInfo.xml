@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<PluginInfos notsyncedinmultiplayer="false">
+  <MainAssemblyInfo assemblypath="%ModDir%/bin/Windows/DynSubmarineScriptInjClient.dll" platforms="Windows" targets="Client" />
+  <MainAssemblyInfo assemblypath="%ModDir%/bin/Windows/DynSubmarineScriptInjServer.dll" platforms="Windows" targets="Server" />
+
+  <MainAssemblyInfo assemblypath="%ModDir%/bin/Linux/DynSubmarineScriptInjClient.dll" platforms="Linux" targets="Client" />
+  <MainAssemblyInfo assemblypath="%ModDir%/bin/Linux/DynSubmarineScriptInjServer.dll" platforms="Linux" targets="Server" />
+
+  <MainAssemblyInfo assemblypath="%ModDir%/bin/Mac/DynSubmarineScriptInjClient.dll" platforms="Mac" targets="Client" />
+  <MainAssemblyInfo assemblypath="%ModDir%/bin/Mac/DynSubmarineScriptInjServer.dll" platforms="Mac" targets="Server" />
+</PluginInfos>

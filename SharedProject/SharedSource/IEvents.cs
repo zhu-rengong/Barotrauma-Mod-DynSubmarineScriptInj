@@ -1,7 +1,6 @@
 ﻿using Barotrauma.LuaCs.Events;
 
-namespace DynSubmarineScriptInj;
-
+namespace Barotrauma.DynSubmarineScriptInj;
 
 public interface IEventDynSubmarineScriptInjRoundStarting : IEvent<IEventDynSubmarineScriptInjRoundStarting>
 {
@@ -45,4 +44,3 @@ public interface IEventDynSubmarineScriptInjRoundStarting : IEvent<IEventDynSubm
     }
 #endif
 }
-

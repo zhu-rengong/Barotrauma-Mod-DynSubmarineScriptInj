@@ -1,19 +1,23 @@
 ﻿using Barotrauma.Networking;
 using HarmonyLib;
 
-namespace DynSubmarineScriptInj
+namespace Barotrauma.DynSubmarineScriptInj;
+
+public sealed partial class Plugin
 {
-    public partial class Plugin : IAssemblyPlugin
+    [HarmonyPatch(typeof(GameServer), nameof(GameServer.StartGame), [
+        typeof(SubmarineInfo),
+        typeof(SubmarineInfo),
+        typeof(Option<SubmarineInfo>),
+        typeof(GameModePreset),
+        typeof(CampaignSettings),
+    ])]
+    private static class GameServerStartGamePatch
     {
-        [HarmonyPatch(declaringType: typeof(GameServer))]
-        [HarmonyPatch(methodName: nameof(GameServer.StartGame))]
-        class GameServer_StartGame
+        [HarmonyPrefix]
+        private static void Prefix(SubmarineInfo selectedSub)
         {
-            [HarmonyPrefix]
-            static void PreInit(SubmarineInfo selectedSub)
-            {
-                EventService.PublishEvent<IEventDynSubmarineScriptInjRoundStarting>(x => x.OnRoundStartingForDSSI(selectedSub));
-            }
+            EventService.PublishEvent<IEventDynSubmarineScriptInjRoundStarting>(x => x.OnRoundStartingForDSSI(selectedSub));
         }
     }
 }

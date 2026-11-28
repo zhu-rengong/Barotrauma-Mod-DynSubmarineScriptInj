@@ -86,8 +86,8 @@ local function inject(submarineInfo)
     Hook.Call("dssi.inject.after", submarineInfo)
 end
 
-LuaUserData.RegisterType("DynSubmarineScriptInj.IEventDynSubmarineScriptInjRoundStarting")
-local DynSubmarineScriptInjRoundStartingEvent = LuaUserData.CreateStatic("DynSubmarineScriptInj.IEventDynSubmarineScriptInjRoundStarting")
+LuaUserData.RegisterType("Barotrauma.DynSubmarineScriptInj.IEventDynSubmarineScriptInjRoundStarting")
+local DynSubmarineScriptInjRoundStartingEvent = LuaUserData.CreateStatic("Barotrauma.DynSubmarineScriptInj.IEventDynSubmarineScriptInjRoundStarting")
 
 if SERVER then
     Hook.Subscribe(DynSubmarineScriptInjRoundStartingEvent, "inject", {

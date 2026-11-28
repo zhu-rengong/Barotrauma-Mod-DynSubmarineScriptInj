@@ -1,21 +1,14 @@
 ﻿using HarmonyLib;
 
-namespace DynSubmarineScriptInj;
+namespace Barotrauma.DynSubmarineScriptInj;
 
-public partial class Plugin : IAssemblyPlugin
+public sealed partial class Plugin
 {
-    [HarmonyPatch(declaringType: typeof(GameSession))]
-    [HarmonyPatch(methodName: nameof(GameSession.StartRound))]
-    [HarmonyPatch(argumentTypes: [
-            typeof(LevelData),
-            typeof(bool),
-            typeof(SubmarineInfo),
-            typeof(SubmarineInfo),
-        ])]
-    class GameSession_StartRound
+    [HarmonyPatch(typeof(GameSession), nameof(GameSession.StartRound), [typeof(LevelData), typeof(bool)])]
+    private static class GameSessionStartRoundPatch
     {
         [HarmonyPrefix]
-        static void PreInit(GameSession __instance)
+        private static void Prefix(GameSession __instance)
         {
             EventService.PublishEvent<IEventDynSubmarineScriptInjRoundStarting>(x => x.OnRoundStartingForDSSI(__instance));
         }

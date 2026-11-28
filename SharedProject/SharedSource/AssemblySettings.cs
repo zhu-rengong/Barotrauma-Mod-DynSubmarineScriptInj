@@ -9,6 +9,7 @@ global using System.Runtime.CompilerServices;
 global using System.Linq;
 global using Barotrauma;
 global using Barotrauma.LuaCs;
+global using Barotrauma.Plugins;
 global using Barotrauma.Extensions;
 global using Microsoft.Xna.Framework;
 
@@ -16,4 +17,4 @@ global using Microsoft.Xna.Framework;
 [assembly: IgnoresAccessChecksTo("BarotraumaCore")]
 [assembly: IgnoresAccessChecksTo("DedicatedServer")]
 
-namespace DynSubmarineScriptInj;
+namespace Barotrauma.DynSubmarineScriptInj;

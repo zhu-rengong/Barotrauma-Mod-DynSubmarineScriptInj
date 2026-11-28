@@ -1,60 +1,27 @@
-﻿using HarmonyLib;
+﻿namespace Barotrauma.DynSubmarineScriptInj;
 
-namespace DynSubmarineScriptInj;
-
-public partial class Plugin : IAssemblyPlugin
+public sealed partial class Plugin : IBarotraumaPlugin
 {
-    // These are automatically assigned by the plugin service after the Constructor is called
-#pragma warning disable CS8618
-    public IConfigService ConfigService { get; set; }
-    public IPluginManagementService PluginManagementService { get; set; }
-    public ILoggerService LoggerService { get; set; }
-    public IConsoleCommandsService ConsoleCommandsService { get; set; }
-#pragma warning restore CS8618
-    public static IEventService EventService = null!;
+    private static IEventService? eventService;
 
-    public ContentPackage _package = null!;
+    internal static IEventService EventService => eventService ??= LuaCsSetup.Instance.EventService;
 
-    public Harmony? harmony;
-
-    [MethodImpl(MethodImplOptions.NoOptimization)]
-    public void Initialize()
+    public void Init()
     {
-        // When your plugin is loading, use this instead of the constructor for code relying on
-        // the services above.
-
-        if (!PluginManagementService.TryGetPackageForPlugin<Plugin>(out _package))
-        {
-            LoggerService.LogError("Failed to find package!");
-            return;
-        }
-
-        EventService = LuaCsSetup.Instance.EventService;
-
-        harmony = new("dynsubmarinescriptinj");
-        harmony.PatchAll();
+        PluginServiceProvider.GetService<IHarmonyProvider>().PatchAll();
     }
 
-    [MethodImpl(MethodImplOptions.NoOptimization)]
-    public void OnLoadCompleted()
+    public void OnContentLoaded()
     {
-        // After all plugins have loaded
-        // Put code that interacts with other plugins here.
     }
 
-    [MethodImpl(MethodImplOptions.NoOptimization)]
-    public void PreInitPatching()
-    {
-        // Called right after the constructor
-    }
-
-    [MethodImpl(MethodImplOptions.NoOptimization)]
     public void Dispose()
     {
-        // Cleanup your plugin!
+        if (eventService is { IsDisposed: false })
+        {
+            eventService.ClearAllEventSubscribers<IEventDynSubmarineScriptInjRoundStarting>();
+        }
 
-        harmony?.UnpatchSelf();
-        harmony = null;
+        eventService = null;
     }
-
 }
