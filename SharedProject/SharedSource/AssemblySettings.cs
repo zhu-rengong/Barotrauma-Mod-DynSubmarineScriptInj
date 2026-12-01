@@ -17,4 +17,4 @@ global using Microsoft.Xna.Framework;
 [assembly: IgnoresAccessChecksTo("BarotraumaCore")]
 [assembly: IgnoresAccessChecksTo("DedicatedServer")]
 
-namespace Barotrauma.DynSubmarineScriptInj;
+namespace DynSubmarineScriptInj;

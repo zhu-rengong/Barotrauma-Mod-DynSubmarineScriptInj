@@ -1,7 +1,7 @@
 ﻿using Barotrauma.Networking;
 using HarmonyLib;
 
-namespace Barotrauma.DynSubmarineScriptInj;
+namespace DynSubmarineScriptInj;
 
 public sealed partial class Plugin
 {

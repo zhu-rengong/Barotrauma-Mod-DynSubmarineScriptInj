@@ -1,5 +1,9 @@
 if not (SERVER or Game.IsSingleplayer) then return end
 
+Hook.Add("stop", function (...)
+    LuaUserData.UnregisterType("DynSubmarineScriptInj.IEventDynSubmarineScriptInjRoundStarting", true)
+end)
+
 DynSubmarineScriptInj = {}
 DSSI = DynSubmarineScriptInj
 DSSI.Path = ...
@@ -86,8 +90,8 @@ local function inject(submarineInfo)
     Hook.Call("dssi.inject.after", submarineInfo)
 end
 
-LuaUserData.RegisterType("Barotrauma.DynSubmarineScriptInj.IEventDynSubmarineScriptInjRoundStarting")
-local DynSubmarineScriptInjRoundStartingEvent = LuaUserData.CreateStatic("Barotrauma.DynSubmarineScriptInj.IEventDynSubmarineScriptInjRoundStarting")
+LuaUserData.RegisterType("DynSubmarineScriptInj.IEventDynSubmarineScriptInjRoundStarting")
+local DynSubmarineScriptInjRoundStartingEvent = LuaUserData.CreateStatic("DynSubmarineScriptInj.IEventDynSubmarineScriptInjRoundStarting")
 
 if SERVER then
     Hook.Subscribe(DynSubmarineScriptInjRoundStartingEvent, "inject", {

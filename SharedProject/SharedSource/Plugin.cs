@@ -1,4 +1,4 @@
-﻿namespace Barotrauma.DynSubmarineScriptInj;
+﻿namespace DynSubmarineScriptInj;
 
 public sealed partial class Plugin : IBarotraumaPlugin
 {
